@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-urbanist), 'Urbanist', sans-serif;
+  /* Emphasis words and bracket labels: Urbanist italic (no serif in this design) */
+  --font-serif: var(--font-urbanist), 'Urbanist', sans-serif;
+
+  --color-ink: #0E1446;
+  --color-body: #383F5C;
+  --color-muted: #676E8C;
+  --color-page: #FFFFFF;
+  --color-alt: #F4F6FB;
+  --color-surface: #EEF1F8;
+  --color-sky: #0F8A9C;
+  --color-sky-soft: #CFEFF1;
+  --color-sky-pale: #ECF8F9;
+  --color-brand: #23338A;
+  --color-lime: #E9B949;
+  --color-lime-hover: #D9A535;
+  --color-line: #E2E6F0;
+
+  /* Palette: crest navy and royal blue, Mauritius ocean teal, crest gold accent
+     (the "lime" and "sky" token names are kept so existing classes keep working) */
+
+  /* Readable type scale for a parent and student audience (Urbanist runs small) */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
+
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-page);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.frame-sky {
+  background: linear-gradient(160deg, #23338A 0%, #1FA2B2 55%, #BFE9EC 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Light that travels around a rounded edge (hero film tile) */
+@property --edge-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes edge-spin {
+  to { --edge-angle: 360deg; }
+}
+
+@keyframes edge-draw {
+  from { --edge-angle: -200deg; }
+  to { --edge-angle: 0deg; }
+}
+
+.edge-run {
+  padding: var(--edge-width, 3px);
+  background: conic-gradient(
+    from var(--edge-angle),
+    rgba(39, 150, 245, 0.55) 0deg,
+    rgba(39, 150, 245, 0.55) 150deg,
+    #2399F2 250deg,
+    #FFFFFF 318deg,
+    #2399F2 336deg,
+    rgba(39, 150, 245, 0.55) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: edge-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both, edge-spin 3.6s linear 2s infinite;
+}
+
+/* Soft glow that follows the running light */
+.edge-glow {
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(39, 150, 245, 1) 318deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  padding: 10px;
+  animation: edge-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both, edge-spin 3.6s linear 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-run, .edge-glow { animation: none; --edge-angle: 0deg; }
+}
+
+/* Logo ticker: two copies of the row slide left forever; hovering pauses it */
+@keyframes ticker {
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+.ticker-track { animation: ticker 32s linear infinite; }
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .ticker-track > [aria-hidden="true"] { display: none; }
+  .ticker { mask-image: none; }
+}
+
+/* Glassy blue: primary buttons and highlight badges */
+.btn-glass {
+  color: #fff;
+  background: linear-gradient(100deg, #1C74EC 0%, #2399F2 55%, #27B6F7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 8px rgba(8, 50, 140, 0.25),
+    0 0 0 4px rgba(39, 150, 245, 0.16),
+    0 12px 24px -10px rgba(28, 116, 236, 0.65);
+  text-shadow: 0 1px 1px rgba(8, 50, 140, 0.25);
+  transition: filter 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out;
+}
+.btn-glass:hover {
+  filter: brightness(1.06) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 8px rgba(8, 50, 140, 0.25),
+    0 0 0 5px rgba(39, 150, 245, 0.22),
+    0 14px 28px -10px rgba(28, 116, 236, 0.75);
+}

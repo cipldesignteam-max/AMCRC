@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Mail, Phone, Plus, Search, X } from 'lucide-react'
 
-import { Container } from '../../shared/amc/ui'
+import { Container, GRAD, GRAD_LIGHT } from '../../shared/amc/ui'
 import { CONTACT, IMG } from '../../shared/amc/site'
 import { GROUPS } from '../../shared/amc/faq'
 import { InnerPage, PageHero, Rise, SplitHead } from '../_ui/editorial'
@@ -71,7 +71,7 @@ export default function FaqApp() {
         image={IMG.campus(20)}
         tall={false}
         line1="Questions parents"
-        line2={<>ask us <em>most often.</em></>}
+        line2={<>ask us <em className={GRAD_LIGHT}>most often.</em></>}
         facts={[
           ['Questions', `${TOTAL} answered`],
           ['Topics', `${GROUPS.length}, from eligibility to visas`],
@@ -82,7 +82,7 @@ export default function FaqApp() {
       <section aria-labelledby="faq-title" className="py-14 lg:py-20">
         <Container>
           <SplitHead label="FAQ" id="faq-title">
-            Straight answers, <span className="text-[#1C74EC]">topic by topic.</span>
+            Straight answers, <span className={GRAD}>topic by topic.</span>
           </SplitHead>
 
           <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-14 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">

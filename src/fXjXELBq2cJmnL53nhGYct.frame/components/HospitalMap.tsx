@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Bus, MapPin } from 'lucide-react'
 import { HOSPITALS, IMG } from '../../shared/amc/site'
 import { H2 } from './Heading'
-import { Container, CountUp, EASE, Photo, SectionLabel } from '../../shared/amc/ui'
+import { Container, CountUp, EASE, Photo, SectionLabel, GRAD } from '../../shared/amc/ui'
 
 const CAMPUS = { x: 258, y: 253 }
 // Map position for each hospital, in HOSPITALS order
@@ -45,7 +45,7 @@ export function HospitalMap() {
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="max-w-2xl">
             <SectionLabel>Clinical Training</SectionLabel>
-            <H2 className="mt-3">Train across <em>5 Mauritius government hospitals</em></H2>
+            <H2 className="mt-3">Train across <em className={GRAD}>5 Mauritius government hospitals</em></H2>
             <p className="mt-4 max-w-xl text-body">Clinical training in Mauritius government hospitals, led by the multi-specialty teaching hospital at Flacq.</p>
           </div>
           <div className="flex items-center gap-4">

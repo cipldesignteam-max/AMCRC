@@ -1,9 +1,8 @@
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, GraduationCap, MessagesSquare, Phone } from 'lucide-react'
-import { CONTACT, type Navigate } from '../../shared/amc/site'
-import { Container, EASE, SectionLabel } from '../../shared/amc/ui'
+import { ArrowRight, ArrowUpRight, ClipboardCheck, FileText, GraduationCap, MessagesSquare } from 'lucide-react'
+import { type Navigate } from '../../shared/amc/site'
+import { Container, EASE, SectionLabel, GRAD } from '../../shared/amc/ui'
 import { H2 } from './Heading'
 
 /** Plain-language steps for parents: one title and one short line each. */
@@ -16,8 +15,6 @@ const STEPS = [
 
 export function AdmissionSteps(_: { go: Navigate }) {
   const reduce = !!useReducedMotion()
-  const tel = `tel:${CONTACT.phones[0].replace(/\s/g, '')}`
-  const mail = `mailto:${CONTACT.international}?subject=${encodeURIComponent('MBBS eligibility check')}`
   const rise = (d = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 20 },
     whileInView: { opacity: 1, y: 0 },
@@ -32,7 +29,7 @@ export function AdmissionSteps(_: { go: Navigate }) {
         <motion.div {...rise()}>
           <SectionLabel>Admissions</SectionLabel>
           <H2 id="admissions-title" className="mt-3">
-            Four steps to <em className="bg-gradient-to-r from-[#1C74EC] to-[#27B6F7] bg-clip-text pr-[0.06em] text-transparent">your MBBS seat</em>
+            Four steps to <em className={GRAD}>your MBBS seat</em>
           </H2>
         </motion.div>
 
@@ -86,11 +83,8 @@ export function AdmissionSteps(_: { go: Navigate }) {
             <p className="text-base font-semibold sm:text-lg">Intakes in July and September.</p>
           </div>
           <div className="relative flex flex-wrap gap-3">
-            <button type="button" onClick={openEligibility} className="btn-glass inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-semibold">
+            <a href="/eligibility" className="btn-glass inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-semibold">
               Check Eligibility <ArrowUpRight className="size-4" strokeWidth={2.2} />
-            </button>
-            <a href={tel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/50 px-6 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-white/10">
-              <Phone className="size-4" /> Speak to a Counsellor
             </a>
           </div>
         </motion.div>

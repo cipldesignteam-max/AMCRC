@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ClipboardCheck, HeartHandshake, Stethoscope, Users } from 'lucide-react'
 import { IMG } from '../../shared/amc/site'
-import { Container, CountUp, EASE, Photo, SectionLabel } from '../../shared/amc/ui'
+import { Container, CountUp, EASE, Photo, SectionLabel, GRAD_LIGHT } from '../../shared/amc/ui'
 import { H2 } from './Heading'
 
 /** Outcome figures. [X] values are placeholders until the college supplies them. */
@@ -47,7 +47,7 @@ export function WhyAMC() {
         >
           <SectionLabel light>Why AMC</SectionLabel>
           <H2 id="why-amc-title" light className="mt-3 max-w-[720px] lg:text-[56px]">
-            Why students choose <em className="bg-gradient-to-r from-white to-[#8FD3FF] bg-clip-text pr-[0.06em] text-transparent">Anna Medical College</em>
+            Why students choose <em className={GRAD_LIGHT}>Anna Medical College</em>
           </H2>
         </motion.div>
 

@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Phone, Plus } from 'lucide-react'
 import { CONTACT } from '../../shared/amc/site'
-import { Container, EASE, SectionLabel } from '../../shared/amc/ui'
+import { Container, EASE, SectionLabel, GRAD } from '../../shared/amc/ui'
 import { H2 } from './Heading'
 
 import { GROUPS } from '../../shared/amc/faq'
 
-/** Grouped FAQ: topics on the left, answers on the right. Every answer stays in the HTML. */
+/** Grouped FAQ: heading, topics and answers on one centred axis. Every answer stays in the HTML. */
 export function FAQ() {
   const reduce = !!useReducedMotion()
   const [g, setG] = useState(0)
@@ -30,10 +30,11 @@ export function FAQ() {
       <div aria-hidden className="pointer-events-none absolute -right-48 top-10 size-[560px] rounded-full bg-[#D6F0FF]/70 blur-3xl" />
 
       <Container className="relative">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
           {/* Topics */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div>
             <motion.div
+              className="text-center"
               initial={reduce ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
@@ -41,12 +42,11 @@ export function FAQ() {
             >
               <SectionLabel>FAQ</SectionLabel>
               <H2 id="faq-title" className="mt-3">
-                MBBS in Mauritius: <em className="bg-gradient-to-r from-[#1C74EC] to-[#27B6F7] bg-clip-text pr-[0.06em] text-transparent">your questions answered</em>
+                MBBS in Mauritius: <em className={GRAD}>your questions answered</em>
               </H2>
-              <a href="/faq" className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">All questions <ArrowRight className="size-4" /></a>
             </motion.div>
 
-            <div role="tablist" aria-label="FAQ topics" className="-mx-6 mt-8 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+            <div role="tablist" aria-label="FAQ topics" className="mx-auto mt-8 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {GROUPS.map((x, k) => {
                 const on = k === g
                 return (
@@ -56,28 +56,24 @@ export function FAQ() {
                     id={`faq-tab-${k}`}
                     aria-selected={on}
                     aria-controls={`faq-panel-${k}`}
-                    onClick={() => pick(k)}
-                    className={`relative flex min-h-12 shrink-0 items-center justify-between gap-4 whitespace-nowrap rounded-full px-5 text-left text-[15px] font-semibold transition-colors duration-200 lg:rounded-2xl ${on ? 'text-white' : 'text-body hover:bg-white hover:text-ink'}`}
+                    onClick={(e) => {
+                      pick(k)
+                      // Bring a half-hidden tab into view on narrow screens, without moving the page
+                      const t = e.currentTarget, bar = t.parentElement!
+                      bar.scrollTo({ left: t.offsetLeft - bar.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+                    }}
+                    className={`relative flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-5 text-center text-[15px] font-semibold transition-colors duration-200 ${on ? 'text-white' : 'text-body hover:bg-alt hover:text-ink'}`}
                   >
-                    {on && <motion.span layoutId="faq-pill" transition={{ duration: 0.4, ease: EASE }} className="absolute inset-0 -z-0 rounded-[inherit] bg-ink shadow-[0_14px_30px_-14px_rgba(14,20,70,0.6)]" />}
+                    {on && <motion.span layoutId="faq-pill" transition={{ duration: 0.4, ease: EASE }} className="absolute inset-0 -z-0 rounded-[inherit] bg-ink" />}
                     <span className="relative">{x.name}</span>
-                    <span className={`relative hidden rounded-full px-2 py-0.5 font-mono text-[11px] lg:inline ${on ? 'bg-white/15 text-white' : 'bg-white text-muted'}`}>{String(x.items.length).padStart(2, '0')}</span>
                   </button>
                 )
               })}
             </div>
-
-            <div className="mt-8 hidden items-center gap-4 rounded-[22px] border border-line bg-white p-5 lg:flex">
-              <span className="btn-glass flex size-11 shrink-0 items-center justify-center rounded-full"><Phone className="size-4" /></span>
-              <div className="min-w-0">
-                <p className="text-[15px] font-semibold">Still unsure?</p>
-                <p className="text-sm text-body">Our admissions team will help. <a href={tel} className="font-semibold text-brand hover:underline">{CONTACT.phones[0]}</a></p>
-              </div>
-            </div>
           </div>
 
           {/* Answers: all groups rendered, only the chosen one shown */}
-          <div>
+          <div className="mx-auto mt-8 max-w-[860px] lg:mt-10">
             {GROUPS.map((x, k) => (
               <div key={x.name} role="tabpanel" id={`faq-panel-${k}`} aria-labelledby={`faq-tab-${k}`} hidden={k !== g}>
                 <AnimatePresence mode="wait">
@@ -93,7 +89,7 @@ export function FAQ() {
                         const on = open === it.q
                         const id = `faq-${k}-${i}`
                         return (
-                          <li key={it.q} className={`group overflow-hidden rounded-[22px] border bg-white transition-[border-color,box-shadow] duration-300 ${on ? 'border-transparent shadow-float' : 'border-line hover:border-[#BBD8F5]'}`}>
+                          <li key={it.q} className="group overflow-hidden rounded-[22px] bg-white">
                             <h3>
                               <button
                                 type="button"
@@ -127,6 +123,15 @@ export function FAQ() {
                 )}
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-x-6 gap-y-4 text-center sm:flex-row">
+            <p className="flex flex-wrap items-center justify-center gap-x-2 text-[15px] text-body">
+              <Phone aria-hidden className="size-4 text-brand" />
+              <span className="font-semibold text-ink">Still unsure?</span> Our admissions team will help.
+              <a href={tel} className="font-semibold text-brand hover:underline">{CONTACT.phones[0]}</a>
+            </p>
+            <a href="/faq" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">All questions <ArrowRight className="size-4" /></a>
           </div>
         </div>
       </Container>

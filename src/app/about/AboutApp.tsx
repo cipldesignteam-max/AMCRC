@@ -4,7 +4,6 @@
  * Why AMC, Administration, Approvals & Accreditations and Campus pages.
  * Anything the college has not published is shown as a [placeholder].
  */
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React, { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
@@ -14,7 +13,7 @@ import {
 
 import { CREST } from '../../shared/amc/SiteShell'
 import { AccreditorLogo, Gallery, campusSet } from '../../shared/amc/blocks'
-import { Container, CountUp, EASE, Photo } from '../../shared/amc/ui'
+import { Container, CountUp, EASE, Photo, GRAD_LIGHT } from '../../shared/amc/ui'
 import { HOSPITALS, IMG, type Route } from '../../shared/amc/site'
 import {
   BLUE_EM, BarMeter, BlueCard, CenterHead, ChapterBar, DarkBackdrop, Eyebrow, Figure, Heading, HeroButton, InnerPage, MUTE, NextSteps, PageHero, Rise, SERIF, SplitHead, Widget, goRoute, scrollToChapter,
@@ -110,14 +109,14 @@ export default function AboutApp() {
         crumb="About us"
         image={IMG.campus(12)}
         line1="Where future doctors"
-        line2={<>learn to <em>think and care.</em></>}
+        line2={<>learn to <em className={GRAD_LIGHT}>think and care.</em></>}
         facts={[
           ['Established', 'Authorised by the TEC, Government of Mauritius, 8 February 2012'],
           ['Degree', 'MBBS awarded by the University of Technology, Mauritius'],
           ['Campus', 'Montagne Blanche, with clinical training at Flacq'],
         ]}
         actions={<>
-          <HeroButton onClick={openEligibility}>Check Eligibility</HeroButton>
+          <HeroButton href="/eligibility">Check Eligibility</HeroButton>
           <HeroButton ghost onClick={() => scrollToChapter('about-campus')}>Tour the campus</HeroButton>
         </>}
         next={{ label: 'Read our story', id: 'about-intro' }}
@@ -202,8 +201,8 @@ function MissionVision() {
         <Rise><Eyebrow n="01" light>Mission &amp; Vision</Eyebrow></Rise>
         <Rise delay={0.08}>
           <p className="mt-10 text-[56px] leading-none text-[#8FD3FF]/50 lg:text-[72px]" aria-hidden>“</p>
-          <blockquote id="mission-title" className={`-mt-4 max-w-[1050px] text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-balance sm:text-[40px] lg:-mt-8 lg:text-[52px] ${SERIF}`}>
-            To achieve global standards in <em className="text-[#8FD3FF]">human development</em> and excellence in <em className="text-[#8FD3FF]">education and healthcare.</em>
+          <blockquote id="mission-title" className={`-mt-4 max-w-[1050px] text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-balance sm:text-[40px] lg:-mt-8 lg:text-[52px]`}>
+            To achieve global standards in <em className={GRAD_LIGHT}>human development</em> and excellence in <em className={GRAD_LIGHT}>education and healthcare.</em>
           </blockquote>
           <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-white/50">Our vision</p>
         </Rise>
@@ -237,9 +236,9 @@ function WhyAMC() {
         {/* Statement */}
         <Rise>
           <Eyebrow n="02">Why AMC</Eyebrow>
-          <h2 id="why-title" className="mt-6 max-w-[1000px] text-[30px] font-medium leading-[1.1] tracking-[-0.03em] text-ink text-balance sm:text-[40px] lg:text-[48px] [&_em]:not-italic">
+          <h2 id="why-title" className="mt-6 max-w-[1000px] text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink text-balance sm:text-[40px] lg:text-[48px]">
             Clinical decision-making is a doctor’s most critical skill.{' '}
-            <span className="text-ink/35">At AMC it is built <em className={BLUE_EM}>from the start</em>, through mentorship, training programmes and real hospitals.</span>
+            At AMC it is built <em className={BLUE_EM}>from the start,</em> through mentorship, training programmes and real hospitals.
           </h2>
         </Rise>
 
@@ -253,8 +252,8 @@ function WhyAMC() {
                 <span className="flex size-7 items-center justify-center rounded-full bg-white text-xs text-ink">01</span> Small classes
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
-                <p className="max-w-[460px] text-[26px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[32px] [&_em]:not-italic">
-                  Small classes make a <em className="text-[#8FD3FF]">big difference</em>
+                <p className="max-w-[460px] text-[26px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[32px]">
+                  Small classes make a <em className={GRAD_LIGHT}>big difference</em>
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {['Lectures and labs kept small', 'More personal attention'].map((t) => (
@@ -462,7 +461,7 @@ function Accreditation() {
         {/* Licensing exams */}
         <Rise className="mt-16 lg:mt-20">
           <div className="grid gap-8 border-t border-ink/15 pt-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <p className={`text-[24px] font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[28px] ${SERIF}`}>
+            <p className={`text-[24px] font-medium leading-snug tracking-[-0.015em] text-ink sm:text-[28px]`}>
               These listings let graduates sit <em className={BLUE_EM}>licensing exams abroad.</em>
             </p>
             <ul className="grid gap-6 sm:grid-cols-3">

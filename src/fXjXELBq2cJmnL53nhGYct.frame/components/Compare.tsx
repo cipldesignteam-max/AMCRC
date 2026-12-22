@@ -1,9 +1,7 @@
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Check, Languages, Phone, Stethoscope, Users, UtensilsCrossed, Wallet } from 'lucide-react'
-import { CONTACT } from '../../shared/amc/site'
-import { Container, EASE, SectionLabel } from '../../shared/amc/ui'
+import { ArrowUpRight, Check, Languages, Stethoscope, Users, UtensilsCrossed, Wallet } from 'lucide-react'
+import { Container, EASE, SectionLabel, GRAD } from '../../shared/amc/ui'
 import { H2 } from './Heading'
 
 /** Content exactly as in the design brief; verify every row with the client before launch. */
@@ -34,8 +32,6 @@ function Cost({ v, dark }: { v: string; dark?: boolean }) {
 
 export function Compare() {
   const reduce = !!useReducedMotion()
-  const tel = `tel:${CONTACT.phones[0].replace(/\s/g, '')}`
-  const mail = `mailto:${CONTACT.international}?subject=${encodeURIComponent('Fee for my intake')}`
   const rise = (d = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 24 },
     whileInView: { opacity: 1, y: 0 },
@@ -51,7 +47,7 @@ export function Compare() {
         <motion.div {...rise()} className="mx-auto max-w-[860px] text-center">
           <SectionLabel>Compare destinations</SectionLabel>
           <H2 id="compare-title" className="mt-3 lg:text-[52px]">
-            Why Mauritius makes more sense than <em className="bg-gradient-to-r from-[#1C74EC] to-[#27B6F7] bg-clip-text pr-[0.06em] text-transparent">other MBBS options</em>
+            Why Mauritius makes more sense than <em className={GRAD}>other MBBS options</em>
           </H2>
         </motion.div>
 
@@ -150,11 +146,8 @@ export function Compare() {
         <motion.div {...rise(0.15)} className="mt-8 flex flex-col gap-5 rounded-[24px] bg-gradient-to-r from-[#EEF4FF] to-[#E3F2FF] p-6 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p className="text-xl font-semibold tracking-[-0.015em] sm:text-2xl">Want the exact fee for your intake?</p>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={openEligibility} className="btn-glass inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-semibold">
+            <a href="/eligibility" className="btn-glass inline-flex min-h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-semibold">
               Check Eligibility <ArrowUpRight className="size-4" strokeWidth={2.2} />
-            </button>
-            <a href={tel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink/80 bg-white px-6 text-[15px] font-semibold text-ink transition-colors duration-150 hover:bg-surface">
-              <Phone className="size-4" /> Speak to a Counsellor
             </a>
           </div>
         </motion.div>

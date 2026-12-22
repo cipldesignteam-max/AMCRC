@@ -3,11 +3,10 @@
  * One guide. The article text is not written yet, so the body shows a clearly
  * marked placeholder until AMC supplies it (Post.body).
  */
-import { openEligibility } from '../../../shared/amc/EligibilityForm'
 import React from 'react'
 import { ArrowLeft, ArrowRight, Mail, Phone } from 'lucide-react'
 
-import { Container, Photo } from '../../../shared/amc/ui'
+import { Container, Photo, GRAD } from '../../../shared/amc/ui'
 import { CONTACT } from '../../../shared/amc/site'
 import { POSTS, getPost } from '../../../shared/amc/blog'
 import { InnerPage, Rise } from '../../_ui/editorial'
@@ -102,9 +101,9 @@ export default function PostApp({ slug }: { slug: string }) {
                 <p className="relative text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8FD3FF]">For parents</p>
                 <p className="relative mt-3 text-[22px] font-semibold leading-snug tracking-[-0.02em]">Is your child eligible for the MBBS?</p>
                 <p className="relative mt-2 text-[14px] font-medium text-white/70">Age, grades and English, checked in a minute.</p>
-                <button type="button" onClick={openEligibility} className="relative mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-[#8FD3FF]">
+                <a href="/eligibility" className="relative mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-semibold text-ink transition-colors hover:bg-[#8FD3FF]">
                   Check eligibility <ArrowRight className="size-4" />
-                </button>
+                </a>
               </div>
               <div className="rounded-[24px] bg-white p-6 ring-1 ring-black/[0.05]">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-body">Talk to admissions</p>
@@ -121,7 +120,7 @@ export default function PostApp({ slug }: { slug: string }) {
         <section aria-labelledby="more-title" className="border-t border-line pb-16 pt-12 lg:pb-20">
           <Container>
             <div className="flex items-end justify-between gap-4">
-              <h2 id="more-title" className="text-[28px] font-semibold tracking-[-0.03em] text-ink sm:text-[36px]">More guides</h2>
+              <h2 id="more-title" className="text-[28px] font-semibold tracking-[-0.03em] text-ink sm:text-[36px]">More <em className={GRAD}>guides</em></h2>
               <a href="/blog" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1C74EC] hover:underline">See all <ArrowRight className="size-4" /></a>
             </div>
             <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

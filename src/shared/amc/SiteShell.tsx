@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { EligibilityModal, openEligibility } from './EligibilityForm'
 import { Assistant } from './Assistant'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -29,10 +28,10 @@ export function SitePage({
       <AnnouncementBar />
       <FloatingNav route={route} go={go} clear={clearNav} />
       <main className="-mt-[80px] sm:-mt-[84px]">{children}</main>
-      <Footer go={go} />
-      {SINGLE_PAGE && <MobileBar />}
-      {assistant ? <Assistant go={go} /> : <ChatPill go={go} />}
-      <EligibilityModal />
+      <Footer go={go} applying={route === 'eligibility'} />
+      {SINGLE_PAGE && route !== 'eligibility' && <MobileBar />}
+      {/* The floating chat would cover the form's buttons */}
+      {route !== 'eligibility' && (assistant ? <Assistant go={go} /> : <ChatPill go={go} />)}
     </div>
   )
 }
@@ -165,8 +164,8 @@ function FloatingNav({ route, go, clear = false }: { route: Route; go: Navigate;
           <a href={`tel:${CONTACT.phones[0].replace(/\s/g, '')}`} className={`hidden min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium xl:flex ${onVideo ? 'text-white hover:text-white/80' : 'text-ink hover:text-brand'}`}>
             <Phone className="size-4" /> {CONTACT.phones[0]}
           </a>
-          <span className="hidden sm:block">
-            <Button variant={onVideo ? 'white' : 'dark'} arrow={false} onClick={openEligibility}>Check Eligibility</Button>
+          <span className={route === 'eligibility' ? 'hidden' : 'hidden sm:block'}>
+            <Button variant={onVideo ? 'white' : 'dark'} arrow={false} href="/eligibility">Check Eligibility</Button>
           </span>
           <button
             onClick={() => setMobile(true)}
@@ -264,7 +263,7 @@ function MobileSheet({ route, go, onClose }: { route: Route; go: Navigate; onClo
         ))}
       </ul>
       )}
-      <Button className="mt-6 w-full" onClick={openEligibility}>Check Eligibility</Button>
+      <Button className="mt-6 w-full" href="/eligibility">Check Eligibility</Button>
       <a href={`tel:${CONTACT.phones[0].replace(/\s/g, '')}`} className="mt-3 flex min-h-11 items-center justify-center text-sm font-medium">
         Call us · {CONTACT.phones[0]}
       </a>
@@ -301,7 +300,7 @@ export function PageHero({
   )
 }
 
-function Footer({ go }: { go: Navigate }) {
+function Footer({ go, applying = false }: { go: Navigate; applying?: boolean }) {
   const tel = `tel:${CONTACT.phones[0].replace(/\s/g, '')}`
   const mail = `mailto:${CONTACT.international}?subject=${encodeURIComponent('MBBS eligibility check')}`
   const cols: { title: string; links: { label: string; section?: string; route?: Route; href?: string }[] }[] = [
@@ -327,9 +326,9 @@ function Footer({ go }: { go: Navigate }) {
             <p className="mt-2 text-base text-white/85 sm:text-lg">Our admissions team will guide you from application to enrolment.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={openEligibility} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-white px-6 text-[15px] font-semibold text-ink shadow-float transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
+            {!applying && <a href="/eligibility" className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-white px-6 text-[15px] font-semibold text-ink shadow-float transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.97]">
               Check Eligibility <ArrowUpRight className="size-4" strokeWidth={2.2} />
-            </button>
+            </a>}
             <a href={tel} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-white/15">
               <Phone className="size-4" /> Speak to a Counsellor
             </a>
@@ -404,9 +403,9 @@ function MobileBar() {
           <a href={tel} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white text-[15px] font-semibold text-ink">
             <Phone className="size-4" /> Call
           </a>
-          <button onClick={openEligibility} className="btn-glass flex min-h-12 flex-[1.6] items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold">
+          <a href="/eligibility" className="btn-glass flex min-h-12 flex-[1.6] items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold">
             Check Eligibility <ArrowUpRight className="size-4" strokeWidth={2.2} />
-          </button>
+          </a>
         </motion.div>
       )}
     </AnimatePresence>

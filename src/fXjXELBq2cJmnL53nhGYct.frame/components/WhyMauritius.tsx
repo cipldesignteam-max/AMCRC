@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Home, Languages, MapPin, Plane, ShieldCheck } from 'lucide-react'
 import { IMG } from '../../shared/amc/site'
-import { Container, EASE, Photo, SectionLabel } from '../../shared/amc/ui'
+import { Container, EASE, Photo, SectionLabel, GRAD } from '../../shared/amc/ui'
 import { H2 } from './Heading'
 
 const POINTS = [
@@ -41,7 +41,7 @@ export function WhyMauritius() {
               <SectionLabel>Why Mauritius</SectionLabel>
               <H2 id="why-mauritius-title" className="mt-3 lg:text-[52px]">
                 Safe, English-speaking and{' '}
-                <em className="bg-gradient-to-r from-[#1C74EC] to-[#27B6F7] bg-clip-text pr-[0.06em] text-transparent">close to home</em>
+                <em className={GRAD}>close to home</em>
               </H2>
             </motion.div>
 

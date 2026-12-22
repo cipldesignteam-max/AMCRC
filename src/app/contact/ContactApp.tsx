@@ -3,7 +3,7 @@
 import React from 'react'
 import { ArrowUpRight, Mail, MapPin, Phone, Printer, Send } from 'lucide-react'
 
-import { Container } from '../../shared/amc/ui'
+import { Container, GRAD_LIGHT } from '../../shared/amc/ui'
 import { CONTACT, IMG, LINKS, SOCIAL } from '../../shared/amc/site'
 import {
   BLUE_EM, BarMeter, BlueCard, CenterHead, DarkBackdrop, Eyebrow, Figure, Heading, HeroButton, InnerPage, Kicker, MUTE, NextSteps, PageHero, Rise, SplitHead, Widget, scrollToChapter,
@@ -33,7 +33,7 @@ export default function ContactApp() {
         crumb="Contact us"
         image={IMG.campus(6)}
         line1="Talk to us"
-        line2={<>before <em>you decide.</em></>}
+        line2={<>before <em className={GRAD_LIGHT}>you decide.</em></>}
         facts={[
           ['Call', `${CONTACT.phones[0]} · ${CONTACT.phones[1]}`],
           ['Email', CONTACT.international],
@@ -113,7 +113,7 @@ function Visit() {
             <div className="flex h-full flex-col gap-5">
               <div className="flex-1 rounded-[32px] bg-white p-8 ring-1 ring-line">
                 <Kicker>Campus</Kicker>
-                <h2 id="visit-title" className="mt-5 text-[26px] font-medium sm:text-[32px] leading-tight tracking-[-0.02em] text-ink">Sans Souci Road,<br />Montagne Blanche</h2>
+                <h2 id="visit-title" className="mt-5 text-[26px] font-semibold sm:text-[32px] leading-tight tracking-[-0.02em] text-ink">Sans Souci Road,<br /><em className={BLUE_EM}>Montagne Blanche</em></h2>
                 <p className="mt-2 text-body">Mauritius</p>
                 <a href="https://www.google.com/maps/search/?api=1&query=Anna+Medical+College+Montagne+Blanche+Mauritius" target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-ink/85">
                   <MapPin className="size-4" /> Get directions
@@ -197,7 +197,7 @@ function Online() {
             <div className="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:p-16">
               <div>
                 <Send className="size-7 text-[#8FD3FF]" strokeWidth={1.5} />
-                <Heading id="online-title" light className="mt-8 !text-[34px] sm:!text-[44px]">Ready to apply <em className="text-white/40">online?</em></Heading>
+                <Heading id="online-title" light className="mt-8 !text-[34px] sm:!text-[44px]">Ready to apply <em className={GRAD_LIGHT}>online?</em></Heading>
                 <div className="mt-8 space-y-3">
                   {[['Indian students', LINKS.indian], ['South African students', LINKS.southAfrican]].map(([k, href]) => (
                     <a key={k} href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between rounded-2xl bg-white/[0.08] px-5 py-4 ring-1 ring-white/10 transition-colors hover:bg-white hover:text-ink">

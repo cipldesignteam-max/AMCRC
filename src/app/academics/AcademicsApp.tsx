@@ -1,11 +1,10 @@
 'use client'
 /** Academics: built only from amcrc.org/curriculum.html and amcrc.org/faculty.html. */
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, BookOpen, CalendarDays, FileText, Globe2, GraduationCap, Stethoscope } from 'lucide-react'
 
-import { Container, CountUp, EASE, Photo } from '../../shared/amc/ui'
+import { Container, CountUp, EASE, Photo, GRAD_LIGHT } from '../../shared/amc/ui'
 import { IMG, type Route } from '../../shared/amc/site'
 import {
   BLUE_EM, SERIF, BarMeter, BlueCard, CenterHead, Figure, Widget, ChapterBar, DarkBackdrop, Eyebrow, Heading, HeroButton, InnerPage, Kicker, NextSteps, PageHero, Rise, goRoute, scrollToChapter,
@@ -60,14 +59,14 @@ export default function AcademicsApp() {
         crumb="Academics"
         image={IMG.campus(17)}
         line1="Five years, three phases,"
-        line2={<em>one profession.</em>}
+        line2={<em className={GRAD_LIGHT}>one profession.</em>}
         facts={[
           ['Duration', '5 years: 10 semesters of 6 months each'],
           ['Syllabus', 'Broadly based on HEC guidelines'],
           ['Then', 'A compulsory rotating internship'],
         ]}
         actions={<>
-          <HeroButton onClick={openEligibility}>Check Eligibility</HeroButton>
+          <HeroButton href="/eligibility">Check Eligibility</HeroButton>
           <HeroButton ghost onClick={() => scrollToChapter('aca-documents')}>Read the documents</HeroButton>
         </>}
         next={{ label: 'See the programme', id: 'aca-programme' }}
@@ -97,7 +96,7 @@ function Programme() {
           <Rise><Eyebrow n="01">The programme</Eyebrow></Rise>
           <Rise>
             <h2 id="prog-title" className="text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] text-ink text-pretty sm:text-[26px] lg:text-[30px]">
-              The MBBS runs over five years in three phases.
+              The MBBS runs over <em className={BLUE_EM}>five years in three phases.</em>
             </h2>
             <p className="mt-4 max-w-[680px] text-[18px] font-medium leading-relaxed text-ink sm:text-[19px]">
               The syllabus is broadly based on HEC guidelines and aims at competence for qualifying tests in India, the USA, the UK, South Africa and elsewhere.
@@ -228,7 +227,7 @@ function Internship() {
       <Container className="relative">
         <Rise>
           <Eyebrow n="03" light>After the five years</Eyebrow>
-          <Heading id="intern-title" light className="mt-8 max-w-[900px]">Internship, <em className="text-white/40">then registration.</em></Heading>
+          <Heading id="intern-title" light className="mt-8 max-w-[900px]">Internship, <em className={GRAD_LIGHT}>then registration.</em></Heading>
         </Rise>
         <div className="mt-14 grid border-t border-white/15 lg:mt-20 lg:grid-cols-3">
           {[
@@ -302,7 +301,7 @@ function Faculty() {
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
           <Rise>
             <Eyebrow n="05" light>Faculty</Eyebrow>
-            <Heading id="fac-title" light className="mt-8">Taught by <em className="text-white/40">qualified faculty.</em></Heading>
+            <Heading id="fac-title" light className="mt-8">Taught by <em className={GRAD_LIGHT}>qualified faculty.</em></Heading>
             <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-white/75">
               The college has a sufficient number of qualified faculty and meets the HEC norms for staff-to-student ratio.
             </p>

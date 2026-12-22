@@ -5,6 +5,14 @@ import { ArrowUpRight } from 'lucide-react'
 export const EASE = [0.23, 1, 0.32, 1] as const
 
 /** Bold sans with *italic serif* emphasis: pass emphasis words wrapped in asterisks. */
+/**
+ * The site's heading accent: headings are solid, and their key phrase is an italic blue gradient.
+ * GRAD on light backgrounds, GRAD_LIGHT on navy or photos.
+ */
+const ACCENT = 'bg-clip-text box-decoration-clone pr-[0.06em] font-medium italic tracking-[-0.01em] text-transparent bg-gradient-to-r'
+export const GRAD = `${ACCENT} from-[#1C74EC] to-[#27B6F7]`
+export const GRAD_LIGHT = `${ACCENT} from-[#8FD3FF] to-[#27B6F7]`
+
 export function MixedHeading({
   text, as = 'h2', className = '', light = false,
 }: { text: string; as?: 'h1' | 'h2' | 'h3'; className?: string; light?: boolean }) {
@@ -32,7 +40,7 @@ export function MixedHeading({
           k < 0 ? <React.Fragment key={i}>{w}</React.Fragment> : (
             <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
               <motion.span
-                className={`inline-block ${em ? 'font-serif font-medium italic tracking-normal' : ''}`}
+                className={`inline-block ${em ? (light ? GRAD_LIGHT : GRAD) : ''}`}
                 variants={{ hidden: { y: '105%' }, shown: { y: '0%' } }}
                 transition={{ duration: 0.7, ease: EASE, delay: k * 0.06 }}
               >
@@ -82,7 +90,7 @@ export function Button({
   }
   const cls = `inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-[background-color,transform] duration-150 ease-out active:scale-[0.97] ${styles[variant]} ${className}`
   const inner = (<>{children}{arrow && <ArrowUpRight className="size-4" strokeWidth={2.2} />}</>)
-  if (href) return <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
+  if (href) return <a href={href} {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noreferrer' })} className={cls}>{inner}</a>
   return <button type={type} onClick={onClick} className={cls}>{inner}</button>
 }
 

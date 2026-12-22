@@ -3,12 +3,11 @@
  * Admissions: built only from amcrc.org requirements, process, fees, refund and
  * application pages (and the online-application links on contact.html).
  */
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React, { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, CalendarDays, Check, ChevronDown, Download, Mail, Plus, RotateCcw, ShieldCheck } from 'lucide-react'
 
-import { Container, CountUp, EASE } from '../../shared/amc/ui'
+import { Container, CountUp, EASE, GRAD, GRAD_LIGHT } from '../../shared/amc/ui'
 import { CONTACT, IMG, LINKS } from '../../shared/amc/site'
 import {
   ChapterBar, HeroButton, InnerPage, MUTE, NextSteps, PageHero, Rise, SplitHead, scrollToChapter,
@@ -79,7 +78,7 @@ export default function AdmissionsApp() {
         crumb="Admissions"
         image={IMG.campus(1)}
         line1="Admissions,"
-        line2={<em>step by step.</em>}
+        line2={<em className={GRAD_LIGHT}>step by step.</em>}
         facts={[
           ['Intakes', 'July and September'],
           ['Deadlines', 'Last working day of June (July) and of August (September)'],
@@ -87,7 +86,7 @@ export default function AdmissionsApp() {
           ['Interview', 'In English, with visa support for overseas students'],
         ]}
         actions={<>
-          <HeroButton onClick={openEligibility}>Check Eligibility</HeroButton>
+          <HeroButton href="/eligibility">Check Eligibility</HeroButton>
           <HeroButton ghost onClick={() => scrollToChapter('adm-apply')}>Download the forms</HeroButton>
         </>}
         next={{ label: 'Start with eligibility', id: 'adm-eligibility' }}
@@ -235,7 +234,7 @@ function Process() {
     <section id="adm-process" aria-labelledby="proc-title" className="scroll-mt-36 py-14 lg:py-20">
       <Container>
         <SplitHead label="The process" id="proc-title">
-          From application to enrolment, <span className="text-[#1C74EC]">in six steps.</span>
+          From application to enrolment, <span className={GRAD}>in six steps.</span>
         </SplitHead>
 
         <Rise className="mt-10 lg:mt-14">
@@ -310,7 +309,7 @@ function Fees() {
     <section id="adm-fees" aria-labelledby="fees-title" className="scroll-mt-36 py-10 lg:py-12">
       <Container>
         <SplitHead label="Fees" id="fees-title" sub="Mauritian students. Amounts in MUR.">
-          What a family should plan for, <span className="text-[#1C74EC]">term by term.</span>
+          What a family should plan for, <span className={GRAD}>term by term.</span>
         </SplitHead>
 
         <Rise className="mt-8">

@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 
 import { CREST } from '../../shared/amc/SiteShell'
-import { Container, EASE, Photo } from '../../shared/amc/ui'
+import { Container, EASE, Photo, GRAD, GRAD_LIGHT } from '../../shared/amc/ui'
 import { CONTACT, IMG } from '../../shared/amc/site'
 import { POSTS, TAGS, postHref, type Post } from '../../shared/amc/blog'
 import { InnerPage, PageHero, Rise, SplitHead } from '../_ui/editorial'
@@ -100,7 +100,7 @@ export default function BlogApp() {
         image={IMG.campus(15)}
         tall={false}
         line1="Guides for"
-        line2={<em>MBBS aspirants.</em>}
+        line2={<em className={GRAD_LIGHT}>MBBS aspirants.</em>}
         facts={[
           ['Written by', 'Anna Medical College'],
           ['For', 'Parents and students'],
@@ -111,7 +111,7 @@ export default function BlogApp() {
       <section aria-labelledby="guides-title" className="py-14 lg:py-20">
         <Container>
           <SplitHead label="All guides" id="guides-title">
-            Clear answers, <span className="text-[#1C74EC]">before you decide.</span>
+            Clear answers, <span className={GRAD}>before you decide.</span>
           </SplitHead>
 
           {/* Topic filter */}

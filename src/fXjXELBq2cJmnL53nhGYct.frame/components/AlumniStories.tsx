@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { LINKS } from '../../shared/amc/site'
-import { Container, EASE } from '../../shared/amc/ui'
+import { Container, EASE, GRAD_LIGHT } from '../../shared/amc/ui'
 
 /**
  * Three matching cards. Quotes are short excerpts of each graduate's own words;
@@ -46,7 +46,7 @@ export function AlumniStories() {
           <div>
             <p className="font-serif text-lg italic text-white/70">[ Alumni Speak ]</p>
             <h2 id="alumni-title" className="mt-3 max-w-xl text-[clamp(34px,4.4vw,58px)] font-semibold leading-[1.04] tracking-[-0.03em]">
-              Where our alumni <em className="bg-gradient-to-r from-white to-[#8FD3FF] bg-clip-text pr-[0.06em] font-serif font-medium italic text-transparent">are now</em>
+              Where our alumni <em className={GRAD_LIGHT}>are now</em>
             </h2>
           </div>
           <p className="max-w-sm text-base text-white/70">In their own words: graduates now practising in India and around the world.</p>

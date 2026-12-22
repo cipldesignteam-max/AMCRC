@@ -10,10 +10,10 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 import { SitePage } from '../../shared/amc/SiteShell'
-import { Container, EASE, Photo, ScrollProgress } from '../../shared/amc/ui'
+import { Container, EASE, Photo, ScrollProgress, GRAD } from '../../shared/amc/ui'
 import { SECTION_OF, type Route } from '../../shared/amc/site'
 
-export const BLUE_EM = 'text-ink/35'
+export const BLUE_EM = GRAD
 /** Emphasised words: same light weight, coloured, never italic. */
 export const SERIF = '[&_em]:not-italic [&_em]:font-[inherit] [&_em]:tracking-[inherit]'
 
@@ -59,16 +59,13 @@ export function Rise({ children, delay = 0, className = '' }: { children: React.
 
 /** Small pill label above a heading: "01 · Mission & Vision". */
 export function Eyebrow({ children, light = false }: { n?: string; children: React.ReactNode; light?: boolean }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 text-[12px] font-medium uppercase tracking-[0.2em] ${light ? 'text-white/60' : 'text-body'}`}>
-      <span className="size-1.5 rounded-full bg-[#1C74EC]" />{children}
-    </span>
-  )
+  // Same look as SectionLabel on the home page, as a span so it can sit inside any element
+  return <span className={`inline-block font-serif text-lg italic ${light ? 'text-white/85' : 'text-body'}`}>[ {children} ]</span>
 }
 
 export function Heading({ children, id, light = false, className = '' }: { children: React.ReactNode; id?: string; light?: boolean; className?: string }) {
   return (
-    <h2 id={id} className={`text-[32px] font-medium leading-[1.06] tracking-[-0.035em] text-balance sm:text-[40px] lg:text-[52px] ${SERIF} ${light ? 'text-white' : 'text-ink'} ${className}`}>
+    <h2 id={id} className={`text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-balance sm:text-[40px] lg:text-[52px] ${light ? 'text-white' : 'text-ink'} ${className}`}>
       {children}
     </h2>
   )
@@ -111,14 +108,14 @@ export function PageHero({
           <Photo src={image} alt="" className="size-full" />
         </motion.div>
         {/* Soft navy wash: strongest behind the words, the photo stays readable on the right */}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0B1238]/85 via-[#0B1238]/45 to-[#0B1238]/10" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0B1238]/90 via-[#0B1238]/65 to-[#0B1238]/10" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0B1238]/90 to-transparent" />
 
         <Container className="relative pb-8 sm:pb-10">
           <motion.nav {...rise(0)} aria-label="Breadcrumb" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] text-white/70 ring-1 ring-white/15 backdrop-blur-md">
             <a href="/" className="hover:text-white">Home</a><span aria-hidden className="text-white/35">/</span><span className="text-white">{crumb}</span>
           </motion.nav>
-          <h1 id="page-title" className={`mt-5 max-w-[900px] text-[42px] font-medium leading-[1.02] tracking-[-0.045em] sm:text-[56px] lg:text-[72px] ${SERIF} [&_em]:text-[#8FD3FF]`}>
+          <h1 id="page-title" className={`mt-5 max-w-[900px] text-[42px] font-semibold leading-[1.06] tracking-[-0.04em] sm:text-[56px] lg:text-[72px]`}>
             <motion.span {...rise(0.08)} className="block">{line1}</motion.span>
             <motion.span {...rise(0.18)} className="block">{line2}</motion.span>
           </h1>
@@ -361,17 +358,15 @@ export function NextSteps({ items }: { items: { label: string; text: string; hre
 
 /**
  * Editorial section head: a small dotted label on the left, a large heading on the right.
- * Wrap the second clause of the heading in <span className={MUTE}> for the soft grey tail.
+ * Wrap the second clause of the heading in <span className={MUTE}> for the italic blue-gradient tail.
  */
-export const MUTE = 'text-ink/35'
+export const MUTE = GRAD
 export function SplitHead({ label, id, children, sub, light = false }: { label: string; id?: string; children: React.ReactNode; sub?: React.ReactNode; light?: boolean }) {
   return (
     <Rise className="grid gap-5 lg:grid-cols-[minmax(0,260px)_1fr] lg:gap-10">
-      <p className={`flex items-center gap-2.5 pt-2 text-[12px] font-medium uppercase tracking-[0.2em] ${light ? 'text-white/60' : 'text-body'}`}>
-        <span className="size-1.5 rounded-full bg-[#1C74EC]" />{label}
-      </p>
+      <p className="pt-2"><Eyebrow light={light}>{label}</Eyebrow></p>
       <div>
-        <h2 id={id} className={`max-w-[880px] text-[32px] font-medium leading-[1.06] tracking-[-0.035em] text-balance sm:text-[40px] lg:text-[52px] ${light ? 'text-white' : 'text-ink'}`}>{children}</h2>
+        <h2 id={id} className={`max-w-[880px] text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-balance sm:text-[40px] lg:text-[52px] ${light ? 'text-white' : 'text-ink'}`}>{children}</h2>
         {sub && <p className={`mt-5 max-w-[600px] text-[17px] leading-relaxed ${light ? 'text-white/65' : 'text-body'}`}>{sub}</p>}
       </div>
     </Rise>

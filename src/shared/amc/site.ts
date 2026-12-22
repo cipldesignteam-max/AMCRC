@@ -3,7 +3,7 @@
 export type Route =
   | 'home' | 'about' | 'academics' | 'admissions' | 'students' | 'advantages' | 'mission' | 'admin' | 'approval' | 'campus'
   | 'curriculum' | 'faculty' | 'requirements' | 'process' | 'fees' | 'refund'
-  | 'application' | 'mauritius' | 'housing' | 'activity' | 'contact' | 'styleguide' | 'blog' | 'faq'
+  | 'application' | 'mauritius' | 'housing' | 'activity' | 'contact' | 'styleguide' | 'blog' | 'faq' | 'eligibility'
 
 export type Navigate = (route: Route) => void
 

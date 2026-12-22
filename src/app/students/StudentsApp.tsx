@@ -8,7 +8,7 @@ import {
 import { Gallery } from '../../shared/amc/blocks'
 import { motion } from 'framer-motion'
 import { ALUMNI } from '../../shared/amc/alumni'
-import { Container, EASE, Photo } from '../../shared/amc/ui'
+import { Container, EASE, Photo, GRAD_LIGHT } from '../../shared/amc/ui'
 import { IMG, LINKS } from '../../shared/amc/site'
 import {
   BLUE_EM, BarMeter, BlueCard, CenterHead, ChapterBar, DarkBackdrop, Eyebrow, Figure, Heading, HeroButton, InnerPage, Kicker, MUTE, NextSteps, PageHero, Rise, SERIF, SplitHead, Widget, scrollToChapter,
@@ -54,7 +54,7 @@ export default function StudentsApp() {
         crumb="Student life"
         image={IMG.beach}
         line1="A safe island,"
-        line2={<>a <em>second home.</em></>}
+        line2={<>a <em className={GRAD_LIGHT}>second home.</em></>}
         facts={[
           ['Mauritius', 'English- and French-speaking, politically stable'],
           ['Hostels', 'Furnished triple rooms, mess and 24-hour security'],
@@ -226,7 +226,7 @@ function Rules() {
       <Container className="relative">
         <Rise>
           <Eyebrow n="03" light>House rules</Eyebrow>
-          <Heading id="rules-title" light className="mt-8 max-w-[900px]">Rules a parent <em className="text-white/40">can rely on.</em></Heading>
+          <Heading id="rules-title" light className="mt-8 max-w-[900px]">Rules a parent <em className={GRAD_LIGHT}>can rely on.</em></Heading>
           <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-white/70">Enforced by the warden and the Dean.</p>
         </Rise>
 
@@ -315,7 +315,7 @@ function Alumni() {
               <div className="flex flex-col p-7 sm:p-10 lg:p-12">
                 <p className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-white/60"><span className="size-1.5 rounded-full bg-[#27B6F7]" />Alumni</p>
                 <h2 id="alum-title" className="mt-5 text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[44px]">
-                  Our graduates, <span className="text-[#8FD3FF]">in their own words.</span>
+                  Our graduates, <span className={GRAD_LIGHT}>in their own words.</span>
                 </h2>
 
                 <ul className="mt-8 space-y-3">

@@ -1,9 +1,8 @@
-import { openEligibility } from '../../shared/amc/EligibilityForm'
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Check, Pause, Phone, Play } from 'lucide-react'
-import { CONTACT, IMG, type Navigate } from '../../shared/amc/site'
-import { EASE } from '../../shared/amc/ui'
+import { ArrowUpRight, BookOpen, Check, Pause, Phone, Play } from 'lucide-react'
+import { CONTACT, IMG, scrollToSection, type Navigate } from '../../shared/amc/site'
+import { EASE, GRAD_LIGHT } from '../../shared/amc/ui'
 
 const VIDEO = '/videos/amc-hero.mp4'
 
@@ -71,7 +70,7 @@ export function HomeHero({ go }: { go: Navigate }) {
       <div className="relative z-10 mt-auto w-full pt-[136px] sm:pt-[150px]">
       {/* Shade only behind the type, starting 240px above it */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[240px] bottom-0 mt-[136px] bg-gradient-to-t from-ink/85 via-ink/50 to-transparent sm:mt-[150px]" />
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-5 pb-7 sm:gap-8 sm:pb-24 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-24">
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-7 sm:px-6 sm:pb-24">
         <div className="max-w-[760px]">
           <motion.p {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 py-1.5 pl-2.5 pr-4 text-[13px] font-semibold text-white/90 backdrop-blur sm:text-sm">
             <span className="relative flex size-2.5 items-center justify-center">
@@ -81,39 +80,46 @@ export function HomeHero({ go }: { go: Navigate }) {
             July [YEAR] intake · applications close end of June
           </motion.p>
 
-          <motion.h1 {...rise(0.08)} className="mt-5 text-[clamp(32px,8.4vw,40px)] font-medium leading-[1.04] tracking-[-0.035em] text-balance sm:text-[clamp(40px,5.4vw,68px)]">
+          <motion.h1 {...rise(0.08)} className="mt-5 text-[clamp(32px,8.4vw,40px)] font-semibold leading-[1.08] tracking-[-0.035em] text-balance sm:text-[clamp(40px,5.4vw,68px)]">
             Missed a government MBBS seat?{' '}
-            <em className="font-serif font-medium italic">Become a doctor in Mauritius.</em>
+            <em className={GRAD_LIGHT}>Become a doctor in Mauritius.</em>
           </motion.h1>
 
           <motion.p {...rise(0.16)} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-white/80 sm:mt-5 sm:text-lg [@media(max-height:740px)]:hidden sm:[@media(max-height:740px)]:block">
             English-medium MBBS with an NMC-aligned internship, small classes and clinical training in 5 government hospitals.
           </motion.p>
 
-          <motion.div {...rise(0.24)} className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
-            <button
-              onClick={openEligibility}
+          {/* Credentials, as one row of pills above the buttons (wraps on phones) */}
+          <motion.ul {...rise(0.24)} aria-label="Credentials" className="mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
+            {CREDENTIALS.map((c) => (
+              <li key={c} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-white/10 py-1.5 pl-2.5 pr-3 text-[12px] font-medium text-white/90 backdrop-blur sm:pl-3 sm:pr-3.5 sm:text-[13px]">
+                <Check className="size-3.5 shrink-0 text-[#27B6F7]" strokeWidth={2.6} /> {c}
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.div {...rise(0.32)} className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+            <a href="/eligibility"
               className="btn-glass inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-5 text-[14px] max-[359px]:px-4 max-[359px]:text-[13px] sm:px-6 sm:text-[15px] font-semibold transition-transform duration-150 ease-out active:scale-[0.97]"
             >
               Check Eligibility <ArrowUpRight className="size-4" strokeWidth={2.2} />
-            </button>
+            </a>
+            {/* Phones: call. Wider screens: jump to the curriculum. */}
+            <a
+              href="#curriculum"
+              onClick={(e) => { e.preventDefault(); scrollToSection('curriculum') }}
+              className="hidden min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-6 text-[15px] font-semibold text-white backdrop-blur transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.97] md:inline-flex"
+            >
+              <BookOpen className="size-4" strokeWidth={2} /> See Curriculum
+            </a>
             <a
               href={tel}
-              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-5 text-[14px] max-[359px]:px-4 max-[359px]:text-[13px] sm:px-6 sm:text-[15px] font-semibold text-white backdrop-blur transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.97]"
+              className="inline-flex md:hidden min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/40 bg-white/10 px-5 text-[14px] max-[359px]:px-4 max-[359px]:text-[13px] sm:px-6 sm:text-[15px] font-semibold text-white backdrop-blur transition-[background-color,transform] duration-150 ease-out hover:bg-white/20 active:scale-[0.97]"
             >
               <Phone className="size-4 max-[359px]:hidden" strokeWidth={2} /> Speak to a Counsellor
             </a>
           </motion.div>
         </div>
-
-        {/* Credibility, where the caption sat */}
-        <motion.ul {...rise(0.32)} aria-label="Credentials" className="grid grid-cols-2 gap-x-5 gap-y-2 border-t border-white/20 pt-4 text-[13px] sm:gap-y-2.5 sm:pt-5 text-white/80 sm:text-sm lg:max-w-[280px] lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-          {CREDENTIALS.map((c) => (
-            <li key={c} className="flex items-start gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-[#27B6F7]" strokeWidth={2.4} /> {c}
-            </li>
-          ))}
-        </motion.ul>
       </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react'
-import { Container, EASE, Photo, SectionLabel } from '../../shared/amc/ui'
+import { Container, EASE, Photo, SectionLabel, GRAD } from '../../shared/amc/ui'
 import { CREST } from '../../shared/amc/SiteShell'
 import { H2 } from './Heading'
 
@@ -22,7 +22,7 @@ export function Blog() {
         >
           <SectionLabel>Blog</SectionLabel>
           <H2 id="blog-title" className="mt-3">
-            Guides for <em className="bg-gradient-to-r from-[#1C74EC] to-[#27B6F7] bg-clip-text pr-[0.06em] text-transparent">MBBS aspirants</em>
+            Guides for <em className={GRAD}>MBBS aspirants</em>
           </H2>
           <a href="/blog" className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline">All guides <ArrowRight className="size-4" /></a>
         </motion.div>
